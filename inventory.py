@@ -1,20 +1,25 @@
 from product import Product
 
+
 class Inventory:
     def __init__(self):
-        self.products = {}
+        self._products = {}
 
     def add(self, product):
-        self.products[product.sku] = product
+        self._products[product.sku] = product
 
     def remove(self, sku):
-        return self.products.pop(sku, None)
+        return self._products.pop(sku, None)
 
     def find(self, sku):
-        return self.products.get(sku)
+        return self._products.get(sku)
 
     def total_value(self):
-        return sum(p.line_value for p in self.products.values())
+        return sum(p.line_value for p in self._products.values())
+
+    @property
+    def products(self):
+        return list(self._products.values())
 
     @classmethod
     def from_lines(cls, lines):
