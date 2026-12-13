@@ -11,3 +11,13 @@ A Python 3.10 Object-Oriented Programming (OOP) project for managing store inven
 
 ```bash
 python main.py
+Product    | SKU      | Price  | Qty  | Line Value
+-------------------------------------------------------
+Milk       | MLK001   | \$1.25  | 12   | \$15.00    
+Bread      | BRD002   | \$0.90  | 3    | \$2.70     
+Eggs       | EGG003   | \$2.40  | 30   | \$72.00    
+Coffee     | COF004   | \$7.50  | 2    | \$15.00    
+-------------------------------------------------------
+Total Inventory Value: \$104.70
+Low Stock Items (<5): Bread, Coffee
+pytest
