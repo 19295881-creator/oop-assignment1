@@ -1,5 +1,6 @@
 import re
 
+
 class Product:
     _total_count = 0
 
@@ -13,7 +14,10 @@ class Product:
         Product._total_count += 1
 
     def __repr__(self):
-        return f"Product({self.name!r}, {self.sku!r}, {self.price}, {self.quantity})"
+        return (
+            f"Product({self.name!r}, {self.sku!r}, "
+            f"{self.price}, {self.quantity})"
+        )
 
     @property
     def price(self):
@@ -21,7 +25,7 @@ class Product:
 
     @price.setter
     def price(self, value):
-        if not isinstance(value, (int, float)):
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
             raise TypeError("Price must be a number")
         if value < 0:
             raise ValueError("Price cannot be negative")
@@ -54,7 +58,9 @@ class Product:
 
     @staticmethod
     def is_valid_sku(sku):
-        return bool(re.fullmatch(r"[A-Za-z]{3}\d{3}", sku))
+        if not isinstance(sku, str):
+            return False
+        return bool(re.fullmatch(r"[A-Za-z]{3}[0-9]{3}", sku))
 
     @classmethod
     def count(cls):
